@@ -1,0 +1,7 @@
+streamlit>=1.38
+pandas>=2.2
+numpy>=2.0
+plotly>=5.18
+# Advanced multi-objective algorithms (optional; app falls back gracefully if missing)
+pymoo>=0.6.1.5
+scipy>=1.10

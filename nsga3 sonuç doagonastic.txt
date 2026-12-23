@@ -1,0 +1,93 @@
+
+30 müşteri veri seti için
+=== TEST 1: Populasyon cesitliligi vs 'non-dominated' kume buyuklugu ===
+Referans yon sayisi: 91
+Final populasyon boyutu: 100
+Final populasyonda BENZERSIZ cozum (X) sayisi: 100  <- yuksekse arama calisiyor demektir
+pymoo'nun 'non-dominated' olarak dondurdugu (res.X) sayi: 9  <- bu, gercekten Pareto-optimal olan alt kume
+YORUM: Eger ilk sayi yuksek ama ikinci sayi dusukse, algoritma cesitlilik uretiyor
+       ama bu cesitli bireylerin cogu BIRBIRINE GORE domine ediliyor demektir.
+
+=== TEST 2: Farkli eta (mutasyon/caprazlama siddeti) degerleriyle karsilastirma ===
+  eta=(20,25) [orijinal (NSGA-III icin kullanilan)] -> non-dominated sayisi: 9
+  eta=(15,20) [NSGA-II ile ayni (daha az muhafazakar)] -> non-dominated sayisi: 8
+
+=== TEST 3: Referans yon sayisi (n_partitions) degistikce non-dominated sayisi ===
+  n_partitions=6 (28 referans yonu) -> non-dominated sayisi: 5
+  n_partitions=8 (45 referans yonu) -> non-dominated sayisi: 5
+  n_partitions=12 (91 referans yonu) -> non-dominated sayisi: 9
+YORUM: Sayi referans yonu sayisiyla ORANTILI degisiyorsa, NSGA-III 'her yon icin ~1 temsilci'
+       hedefine gore calisiyor demektir -- bu TASARIM GEREGI, hata degil.
+
+=== TEST 4: Jenerasyon sayisi arttikca non-dominated sayisi hedefe yaklasiyor mu ===
+  gens=15 (hedef=45) -> non-dominated sayisi: 5
+  gens=40 (hedef=45) -> non-dominated sayisi: 11
+YORUM: Sayi hedefe (n_ref) yavas yaklasiyor ama gens=120'de bile ~13-15'te
+       plato yapiyorsa (ana deneyde gordugumuz gibi), bu discrete/tamsayi karar
+       uzayinin dogal bir sinirlamasi -- kolay bir parametre duzeltmesiyle cozulmuyor.
+
+Tamamlandi. Bu ciktilari makalenin Tartisma bolumune veya hakemlere
+cevap mektubuna kanit olarak ekleyebilirsiniz.
+
+veri seti N50 için
+
+=== TEST 1: Populasyon cesitliligi vs 'non-dominated' kume buyuklugu ===
+Referans yon sayisi: 91
+Final populasyon boyutu: 100
+Final populasyonda BENZERSIZ cozum (X) sayisi: 100  <- yuksekse arama calisiyor demektir
+pymoo'nun 'non-dominated' olarak dondurdugu (res.X) sayi: 7  <- bu, gercekten Pareto-optimal olan alt kume
+YORUM: Eger ilk sayi yuksek ama ikinci sayi dusukse, algoritma cesitlilik uretiyor
+       ama bu cesitli bireylerin cogu BIRBIRINE GORE domine ediliyor demektir.
+
+=== TEST 2: Farkli eta (mutasyon/caprazlama siddeti) degerleriyle karsilastirma ===
+  eta=(20,25) [orijinal (NSGA-III icin kullanilan)] -> non-dominated sayisi: 7
+  eta=(15,20) [NSGA-II ile ayni (daha az muhafazakar)] -> non-dominated sayisi: 4
+
+=== TEST 3: Referans yon sayisi (n_partitions) degistikce non-dominated sayisi ===
+  n_partitions=6 (28 referans yonu) -> non-dominated sayisi: 5
+  n_partitions=8 (45 referans yonu) -> non-dominated sayisi: 6
+  n_partitions=12 (91 referans yonu) -> non-dominated sayisi: 7
+YORUM: Sayi referans yonu sayisiyla ORANTILI degisiyorsa, NSGA-III 'her yon icin ~1 temsilci'
+       hedefine gore calisiyor demektir -- bu TASARIM GEREGI, hata degil.
+
+=== TEST 4: Jenerasyon sayisi arttikca non-dominated sayisi hedefe yaklasiyor mu ===
+  gens=15 (hedef=45) -> non-dominated sayisi: 6
+  gens=40 (hedef=45) -> non-dominated sayisi: 9
+YORUM: Sayi hedefe (n_ref) yavas yaklasiyor ama gens=120'de bile ~13-15'te
+       plato yapiyorsa (ana deneyde gordugumuz gibi), bu discrete/tamsayi karar
+       uzayinin dogal bir sinirlamasi -- kolay bir parametre duzeltmesiyle cozulmuyor.
+
+Tamamlandi. Bu ciktilari makalenin Tartisma bolumune veya hakemlere
+cevap mektubuna kanit olarak ekleyebilirsiniz.
+
+
+Veri Seti N100 için
+
+=== TEST 1: Populasyon cesitliligi vs 'non-dominated' kume buyuklugu ===
+Referans yon sayisi: 91
+Final populasyon boyutu: 100
+Final populasyonda BENZERSIZ cozum (X) sayisi: 100  <- yuksekse arama calisiyor demektir
+pymoo'nun 'non-dominated' olarak dondurdugu (res.X) sayi: 5  <- bu, gercekten Pareto-optimal olan alt kume
+YORUM: Eger ilk sayi yuksek ama ikinci sayi dusukse, algoritma cesitlilik uretiyor
+       ama bu cesitli bireylerin cogu BIRBIRINE GORE domine ediliyor demektir.
+
+=== TEST 2: Farkli eta (mutasyon/caprazlama siddeti) degerleriyle karsilastirma ===
+  eta=(20,25) [orijinal (NSGA-III icin kullanilan)] -> non-dominated sayisi: 5
+  eta=(15,20) [NSGA-II ile ayni (daha az muhafazakar)] -> non-dominated sayisi: 8
+
+=== TEST 3: Referans yon sayisi (n_partitions) degistikce non-dominated sayisi ===
+  n_partitions=6 (28 referans yonu) -> non-dominated sayisi: 5
+  n_partitions=8 (45 referans yonu) -> non-dominated sayisi: 7
+  n_partitions=12 (91 referans yonu) -> non-dominated sayisi: 5
+YORUM: Sayi referans yonu sayisiyla ORANTILI degisiyorsa, NSGA-III 'her yon icin ~1 temsilci'
+       hedefine gore calisiyor demektir -- bu TASARIM GEREGI, hata degil.
+
+=== TEST 4: Jenerasyon sayisi arttikca non-dominated sayisi hedefe yaklasiyor mu ===
+  gens=15 (hedef=45) -> non-dominated sayisi: 7
+  gens=40 (hedef=45) -> non-dominated sayisi: 7
+YORUM: Sayi hedefe (n_ref) yavas yaklasiyor ama gens=120'de bile ~13-15'te
+       plato yapiyorsa (ana deneyde gordugumuz gibi), bu discrete/tamsayi karar
+       uzayinin dogal bir sinirlamasi -- kolay bir parametre duzeltmesiyle cozulmuyor.
+
+Tamamlandi. Bu ciktilari makalenin Tartisma bolumune veya hakemlere
+cevap mektubuna kanit olarak ekleyebilirsiniz.
